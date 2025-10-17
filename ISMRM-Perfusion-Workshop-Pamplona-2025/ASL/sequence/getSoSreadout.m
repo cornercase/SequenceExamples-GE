@@ -42,12 +42,11 @@ ex.gzReph = mr.makeTrapezoid('z', sys, 'Area', -ex.gz.area/2, 'system', sys);
 [sp.wav, sp.dur] = getspiral(nleaf, sys.gradRasterTime, fov(1)*100, nx);
 toppe.writemod(toppe.systemspecs(), 'gx', real(sp.wav(:)), 'gy', imag(sp.wav(:)), 'ofname', 'tmp.mod');
 sp.gx = mr.makeArbitraryGrad('x', real(sp.wav)*1e-4*sys.gamma*100, sys, ... 
-                             'first', 0, 'last', 0, ...
                              'delay', sys.adcDeadTime);  
 sp.gy = mr.makeArbitraryGrad('y', imag(sp.wav)*1e-4*sys.gamma*100, sys, ...
-                             'first', 0, 'last', 0, ...
                              'delay', sys.adcDeadTime);  
 sp.dwell = 4e-6;
+%sp.dwell = 10e-6;
 sp.nread = 4*floor(sp.dur/sp.dwell/4);
 sp.adc = mr.makeAdc(sp.nread, sys, 'Duration', sp.nread*sp.dwell, 'Delay', 0);
 
